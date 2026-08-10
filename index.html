@@ -1,783 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Sricharan Dandela — Product & Industrial Designer</title>
-  <meta name="description" content="Sricharan Dandela — Product and Industrial Design Portfolio">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #f5f4ef;
-      --black: #111;
-      --gray: #686863;
-      --line: #d6d5cf;
-      --orange: #ff4d00;
-      --white: #fff;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--black);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.4;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      width: 100%;
-      display: block;
-    }
-
-    /* NAV */
-
-    nav {
-      position: fixed;
-      z-index: 100;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 24px 4vw;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(245,244,239,.85);
-      backdrop-filter: blur(12px);
-    }
-
-    .logo {
-      font-size: 15px;
-      font-weight: bold;
-      letter-spacing: -.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      font-size: 13px;
-    }
-
-    .nav-links a:hover {
-      color: var(--orange);
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 100vh;
-      padding: 150px 4vw 60px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .eyebrow {
-      color: var(--gray);
-      text-transform: uppercase;
-      letter-spacing: .15em;
-      font-size: 11px;
-    }
-
-    .hero h1 {
-      max-width: 1250px;
-      margin: auto 0;
-      font-size: clamp(60px, 11vw, 155px);
-      line-height: .84;
-      letter-spacing: -.085em;
-      font-weight: 600;
-    }
-
-    .hero h1 span {
-      color: var(--orange);
-    }
-
-    .hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 30px;
-    }
-
-    .intro {
-      max-width: 520px;
-      font-size: 19px;
-      letter-spacing: -.025em;
-    }
-
-    .scroll {
-      color: var(--gray);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-    }
-
-    /* GENERAL */
-
-    section {
-      padding: 130px 4vw;
-      max-width: 1500px;
-      margin: auto;
-    }
-
-    .section-top {
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-      margin-bottom: 65px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .section-top h2 {
-      font-size: clamp(40px, 6vw, 80px);
-      font-weight: 500;
-      letter-spacing: -.07em;
-      line-height: .9;
-    }
-
-    .number {
-      font-size: 11px;
-      color: var(--gray);
-    }
-
-    /* PROJECTS */
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 90px 25px;
-    }
-
-    .project {
-      cursor: pointer;
-    }
-
-    .project:nth-child(even) {
-      margin-top: 160px;
-    }
-
-    .project-image {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #ddd;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .7s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .project:hover img {
-      transform: scale(1.05);
-    }
-
-    .project-details {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--line);
-      padding: 17px 0;
-    }
-
-    .project-title {
-      font-size: 23px;
-      letter-spacing: -.045em;
-    }
-
-    .project-meta {
-      color: var(--gray);
-      text-align: right;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    /* ABOUT */
-
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 100px;
-    }
-
-    .about-statement {
-      font-size: clamp(35px, 5vw, 65px);
-      line-height: .98;
-      letter-spacing: -.065em;
-    }
-
-    .about-copy {
-      max-width: 520px;
-      color: #44443f;
-      font-size: 17px;
-    }
-
-    .skills {
-      margin-top: 50px;
-      border-top: 1px solid var(--line);
-    }
-
-    .skill {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-    }
-
-    .skill span:last-child {
-      color: var(--gray);
-    }
-
-    /* PROCESS */
-
-    .process {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line);
-    }
-
-    .process-item {
-      padding: 25px 20px 25px 0;
-      border-right: 1px solid var(--line);
-      margin-right: 25px;
-    }
-
-    .process-item:last-child {
-      border-right: none;
-    }
-
-    .process-number {
-      color: var(--orange);
-      font-size: 12px;
-    }
-
-    .process-item h3 {
-      margin: 60px 0 15px;
-      font-size: 22px;
-      letter-spacing: -.04em;
-    }
-
-    .process-item p {
-      color: var(--gray);
-      font-size: 14px;
-      max-width: 220px;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .contact h2 {
-      font-size: clamp(65px, 12vw, 170px);
-      line-height: .8;
-      letter-spacing: -.09em;
-      font-weight: 600;
-    }
-
-    .contact h2 span {
-      color: var(--orange);
-    }
-
-    .contact-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 30px;
-    }
-
-    .email {
-      font-size: clamp(24px, 3vw, 42px);
-      border-bottom: 2px solid var(--black);
-      letter-spacing: -.04em;
-    }
-
-    .socials {
-      display: flex;
-      gap: 25px;
-      font-size: 13px;
-    }
-
-    .socials a:hover {
-      color: var(--orange);
-    }
-
-    /* FOOTER */
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 25px 4vw;
-      display: flex;
-      justify-content: space-between;
-      color: var(--gray);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-    }
-
-    /* ANIMATION */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition:
-        opacity .8s ease,
-        transform .8s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 700px) {
-
-      nav {
-        padding: 18px 5vw;
-      }
-
-      .nav-links {
-        gap: 15px;
-      }
-
-      .hero {
-        padding: 120px 5vw 45px;
-      }
-
-      .hero h1 {
-        font-size: 18vw;
-      }
-
-      .hero-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      section {
-        padding: 90px 5vw;
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-        gap: 60px;
-      }
-
-      .project:nth-child(even) {
-        margin-top: 0;
-      }
-
-      .about {
-        grid-template-columns: 1fr;
-        gap: 55px;
-      }
-
-      .process {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .process-item {
-        border-bottom: 1px solid var(--line);
-        border-right: none;
-        padding-bottom: 35px;
-      }
-
-      .contact {
-        min-height: 75vh;
-      }
-
-      .contact-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .socials {
-        flex-wrap: wrap;
-      }
-
-      footer {
-        padding: 20px 5vw;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .hero span {
+            color: #0284c7;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #0284c7;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 60px 8%;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e293b;
+        }
+
+        .about {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .skill {
+            background: white;
+            padding: 25px;
+            width: 180px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .projects {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .project {
+            background: white;
+            width: 280px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .project h3 {
+            color: #0284c7;
+            margin-bottom: 10px;
+        }
+
+        #contact {
+            text-align: center;
+            background: #e2e8f0;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
+    <header>
+        <h1>My Portfolio</h1>
 
-  <nav>
-    <a href="#" class="logo">SRICHARAN DANDELA</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <div class="nav-links">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-
-  <!-- HERO -->
-
-  <header class="hero">
-
-    <div class="eyebrow">
-      Product & Industrial Designer
-    </div>
-
-    <h1>
-      Designing<br>
-      products with<br>
-      <span>purpose.</span>
-    </h1>
-
-    <div class="hero-bottom">
-
-      <p class="intro">
-        I’m Sricharan Dandela, a product and industrial designer
-        focused on creating thoughtful, functional and human-centered
-        products.
-      </p>
-
-      <div class="scroll">
-        ↓ Explore my work
-      </div>
-
-    </div>
-
-  </header>
-
-
-  <!-- WORK -->
-
-  <section id="work">
-
-    <div class="section-top">
-      <h2>Selected Work</h2>
-      <span class="number">01 / 03</span>
-    </div>
-
-    <div class="projects">
-
-      <article class="project reveal">
-
-        <div class="project-image">
-          <img
-            src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1800&q=90"
-            alt="Product design project"
-          >
-        </div>
-
-        <div class="project-details">
-          <div class="project-title">Project One</div>
-
-          <div class="project-meta">
-            Product Design<br>
-            2026
-          </div>
-        </div>
-
-      </article>
-
-
-      <article class="project reveal">
-
-        <div class="project-image">
-          <img
-            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1800&q=90"
-            alt="Industrial design project"
-          >
-        </div>
-
-        <div class="project-details">
-          <div class="project-title">Project Two</div>
-
-          <div class="project-meta">
-            Industrial Design<br>
-            2026
-          </div>
-        </div>
-
-      </article>
-
-
-      <article class="project reveal">
-
-        <div class="project-image">
-          <img
-            src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1800&q=90"
-            alt="Product concept"
-          >
-        </div>
-
-        <div class="project-details">
-          <div class="project-title">Project Three</div>
-
-          <div class="project-meta">
-            Concept Design<br>
-            2026
-          </div>
-        </div>
-
-      </article>
-
-
-      <article class="project reveal">
-
-        <div class="project-image">
-          <img
-            src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=1800&q=90"
-            alt="Industrial product"
-          >
-        </div>
-
-        <div class="project-details">
-          <div class="project-title">Project Four</div>
-
-          <div class="project-meta">
-            Product Development<br>
-            2026
-          </div>
-        </div>
-
-      </article>
-
-    </div>
-
-  </section>
-
-
-  <!-- ABOUT -->
-
-  <section id="about">
-
-    <div class="section-top">
-      <h2>About</h2>
-      <span class="number">02</span>
-    </div>
-
-    <div class="about">
-
-      <div class="about-statement reveal">
-        Creating products that
-        are useful, considered
-        and built around people.
-      </div>
-
-      <div class="about-copy reveal">
-
+    <section class="hero" id="home">
+        <h2>Hello, I'm <span>Your Name</span></h2>
         <p>
-          I’m Sricharan Dandela, a product and industrial designer
-          interested in the relationship between people, objects
-          and the environments around them.
+            A student passionate about programming, problem-solving,
+            and improving my skills in Python, Java, C, and DSA.
         </p>
 
-        <br>
+        <a href="#about" class="btn">Explore My Portfolio</a>
+    </section>
 
-        <p>
-          My design approach combines research, sketching,
-          experimentation, CAD, prototyping and visual thinking
-          to transform ideas into meaningful products.
-        </p>
+    <section id="about">
+        <h2>About Me</h2>
+
+        <div class="about">
+            <p>
+                I am a student interested in software development and
+                programming. I am currently learning Python, Java, C,
+                and Data Structures & Algorithms. My goal is to improve
+                my coding and problem-solving skills by practicing
+                regularly and building useful projects.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>My Skills</h2>
 
         <div class="skills">
+            <div class="skill">
+                <h3>Python</h3>
+                <p>Basics & Programming</p>
+            </div>
 
-          <div class="skill">
-            <span>01</span>
-            <span>Product Design</span>
-          </div>
+            <div class="skill">
+                <h3>Java</h3>
+                <p>Java Fundamentals</p>
+            </div>
 
-          <div class="skill">
-            <span>02</span>
-            <span>Industrial Design</span>
-          </div>
+            <div class="skill">
+                <h3>C</h3>
+                <p>Programming Basics</p>
+            </div>
 
-          <div class="skill">
-            <span>03</span>
-            <span>Concept Development</span>
-          </div>
+            <div class="skill">
+                <h3>DSA</h3>
+                <p>Problem Solving</p>
+            </div>
+        </div>
+    </section>
 
-          <div class="skill">
-            <span>04</span>
-            <span>3D / CAD</span>
-          </div>
+    <section id="projects">
+        <h2>My Projects</h2>
 
-          <div class="skill">
-            <span>05</span>
-            <span>Prototyping</span>
-          </div>
+        <div class="projects">
 
-          <div class="skill">
-            <span>06</span>
-            <span>Design Research</span>
-          </div>
+            <div class="project">
+                <h3>Student Management System</h3>
+                <p>
+                    A basic project for storing and managing
+                    student information.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>Number Guessing Game</h3>
+                <p>
+                    A Python game where the user tries to
+                    guess a randomly generated number.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>DSA Practice</h3>
+                <p>
+                    Collection of programs for practicing
+                    arrays, searching, sorting, stacks and queues.
+                </p>
+            </div>
 
         </div>
+    </section>
 
-      </div>
+    <section id="contact">
+        <h2>Contact Me</h2>
 
-    </div>
+        <p>Email: yourmail@example.com</p>
+        <p>GitHub: github.com/yourusername</p>
+        <p>LinkedIn: linkedin.com/in/yourusername</p>
+    </section>
 
-  </section>
-
-
-  <!-- PROCESS -->
-
-  <section id="process">
-
-    <div class="section-top">
-      <h2>Process</h2>
-      <span class="number">03</span>
-    </div>
-
-    <div class="process">
-
-      <div class="process-item reveal">
-        <span class="process-number">01</span>
-
-        <h3>Research</h3>
-
-        <p>
-          Understanding people, context, problems,
-          opportunities and design requirements.
-        </p>
-      </div>
-
-      <div class="process-item reveal">
-        <span class="process-number">02</span>
-
-        <h3>Ideate</h3>
-
-        <p>
-          Exploring possibilities through sketches,
-          concepts, form studies and experimentation.
-        </p>
-      </div>
-
-      <div class="process-item reveal">
-        <span class="process-number">03</span>
-
-        <h3>Develop</h3>
-
-        <p>
-          Refining form, function, ergonomics,
-          materials and manufacturing considerations.
-        </p>
-      </div>
-
-      <div class="process-item reveal">
-        <span class="process-number">04</span>
-
-        <h3>Prototype</h3>
-
-        <p>
-          Turning concepts into physical or digital
-          prototypes and improving them through testing.
-        </p>
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- CONTACT -->
-
-  <section id="contact" class="contact">
-
-    <div class="section-top">
-      <h2>Let's Talk</h2>
-      <span class="number">04</span>
-    </div>
-
-    <h2 class="reveal">
-      Have a product<br>
-      <span>in mind?</span>
-    </h2>
-
-    <div class="contact-bottom">
-
-      <!-- CHANGE THIS EMAIL -->
-
-      <a
-        class="email"
-        href="mailto:your@email.com"
-      >
-        your@email.com
-      </a>
-
-      <div class="socials">
-
-        <!-- CHANGE THESE LINKS -->
-
-        <a href="#" target="_blank">LinkedIn ↗</a>
-
-        <a href="#" target="_blank">Instagram ↗</a>
-
-        <a href="#" target="_blank">Behance ↗</a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- FOOTER -->
-
-  <footer>
-    <span>© 2026 Sricharan Dandela</span>
-    <span>Product / Industrial Design</span>
-  </footer>
-
-
-  <!-- JAVASCRIPT -->
-
-  <script>
-    const revealElements = document.querySelectorAll(".reveal");
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12
-      }
-    );
-
-    revealElements.forEach(element => {
-      observer.observe(element);
-    });
-  </script>
+    <footer>
+        <p>© 2026 Your Name | Student Portfolio</p>
+    </footer>
 
 </body>
 </html>
