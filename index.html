@@ -1,253 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D. Sri Charan Reddy — Portfolio</title>
+<meta name="description" content="Portfolio of D. Sri Charan Reddy —  student at Sai University,  C, DSA, Python and Java basics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F5F0;
+    --paper-line:#DAD6C9;
+    --ink:#1F2430;
+    --ink-soft:#565C6B;
+    --amber:#C98A2E;
+    --amber-soft:#EFD9AE;
+    --teal:#2F6F65;
+    --teal-soft:#D9E7E3;
+    --card:#FFFFFF;
+    --radius:10px;
+  }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #222;
-            line-height: 1.6;
-        }
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 34px,
+      var(--paper);
+    background-attachment:local;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
 
-        header {
-            background: #1e293b;
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  a{color:inherit;}
+  ::selection{background:var(--amber-soft);}
 
-        header h1 {
-            color: #38bdf8;
-        }
+  :focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+    border-radius:4px;
+  }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:0 28px;
+  }
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+  .mono{font-family:'JetBrains Mono', monospace;}
 
-        .hero {
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
-        }
+  /* ---------- Nav / index strip ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(246,245,240,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 28px;
+    max-width:880px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:-0.01em;
+    text-decoration:none;
+  }
+  .brand .mono{color:var(--amber); font-size:0.9rem;}
 
-        .hero h2 {
-            font-size: 45px;
-            margin-bottom: 10px;
-        }
+  .arr-nav{
+    display:flex;
+    gap:6px;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .arr-nav a{
+    display:block;
+    text-decoration:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    border:1px solid var(--paper-line);
+    background:var(--card);
+    padding:7px 10px;
+    border-radius:6px;
+    transition:border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    white-space:nowrap;
+  }
+  .arr-nav a:hover{
+    border-color:var(--amber);
+    color:var(--ink);
+    transform:translateY(-1px);
+  }
 
-        .hero span {
-            color: #0284c7;
-        }
+  @media (max-width:620px){
+    .arr-nav{display:none;}
+  }
 
-        .hero p {
-            font-size: 18px;
-            max-width: 600px;
-            margin-bottom: 25px;
-        }
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:76px 0 64px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    color:var(--teal);
+    letter-spacing:0.02em;
+    margin-bottom:18px;
+  }
+  .eyebrow .bracket{color:var(--amber);}
 
-        .btn {
-            background: #0284c7;
-            color: white;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    margin:0 0 18px;
+  }
+  h1 .accent{color:var(--amber); font-style:italic; font-weight:500;}
 
-        section {
-            padding: 60px 8%;
-        }
+  .role{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:52ch;
+    margin:0 0 30px;
+  }
 
-        section h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            color: #1e293b;
-        }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    text-decoration:none;
+    padding:11px 18px;
+    border-radius:7px;
+    border:1px solid var(--ink);
+    transition:background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{
+    background:var(--amber);
+    border-color:var(--amber);
+    transform:translateY(-1px);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn-ghost:hover{
+    border-color:var(--teal);
+    color:var(--teal);
+    transform:translateY(-1px);
+  }
 
-        .about {
-            max-width: 800px;
-            margin: auto;
-            text-align: center;
-        }
+  /* ---------- Array strip (signature element) ---------- */
+  .array-strip{
+    display:flex;
+    gap:0;
+    margin-top:56px;
+    border:1px solid var(--ink);
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--card);
+  }
+  .array-cell{
+    flex:1;
+    padding:18px 16px;
+    border-right:1px solid var(--paper-line);
+    position:relative;
+    transition:background 0.2s ease;
+  }
+  .array-cell:last-child{border-right:none;}
+  .array-cell:hover{background:var(--teal-soft);}
+  .array-idx{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--amber);
+    display:block;
+    margin-bottom:6px;
+  }
+  .array-val{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.88rem;
+    color:var(--ink);
+  }
+  @media (max-width:620px){
+    .array-strip{flex-direction:column;}
+    .array-cell{border-right:none; border-bottom:1px solid var(--paper-line);}
+    .array-cell:last-child{border-bottom:none;}
+  }
 
-        .skills {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+  /* ---------- Section pattern ---------- */
+  section{
+    padding:64px 0;
+    border-top:1px solid var(--paper-line);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:34px;
+  }
+  .index-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    color:var(--amber);
+    white-space:nowrap;
+  }
+  h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.7rem;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
 
-        .skill {
-            background: white;
-            padding: 25px;
-            width: 180px;
-            text-align: center;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+  /* ---------- About ---------- */
+  .about-text{
+    max-width:64ch;
+    font-size:1.02rem;
+    color:var(--ink);
+  }
+  .about-text p{margin:0 0 16px;}
+  .about-meta{
+    margin-top:28px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    max-width:64ch;
+  }
+  .meta-item{
+    border-left:2px solid var(--amber);
+    padding-left:14px;
+  }
+  .meta-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    display:block;
+    margin-bottom:4px;
+  }
+  .meta-value{font-size:0.95rem;}
+  @media (max-width:560px){
+    .about-meta{grid-template-columns:1fr;}
+  }
 
-        .projects {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(190px,1fr));
+    gap:14px;
+  }
+  .skill-card{
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:var(--radius);
+    padding:20px;
+    transition:border-color 0.18s ease, transform 0.18s ease;
+  }
+  .skill-card:hover{
+    border-color:var(--teal);
+    transform:translateY(-2px);
+  }
+  .skill-idx{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--teal);
+    display:block;
+    margin-bottom:10px;
+  }
+  .skill-name{
+    font-weight:600;
+    font-size:1rem;
+    margin-bottom:6px;
+  }
+  .skill-note{
+    font-size:0.86rem;
+    color:var(--ink-soft);
+  }
 
-        .project {
-            background: white;
-            width: 280px;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+  /* ---------- Projects ---------- */
+  .projects-placeholder{
+    border:1px dashed var(--paper-line);
+    border-radius:var(--radius);
+    padding:38px 28px;
+    text-align:left;
+    background:var(--card);
+  }
+  .projects-placeholder .index-tag{display:block; margin-bottom:10px;}
+  .projects-placeholder p{
+    margin:0 0 18px;
+    color:var(--ink-soft);
+    max-width:56ch;
+  }
+  .projects-placeholder .btn{font-size:0.8rem; padding:9px 15px;}
 
-        .project h3 {
-            color: #0284c7;
-            margin-bottom: 10px;
-        }
+  /* ---------- Education ---------- */
+  .edu-card{
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:var(--radius);
+    padding:26px 24px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+  }
+  .edu-marker{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.8rem;
+    color:var(--amber);
+    border:1px solid var(--amber-soft);
+    background:var(--amber-soft);
+    padding:4px 9px;
+    border-radius:6px;
+    flex-shrink:0;
+  }
+  .edu-body h3{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    margin:0 0 4px;
+    font-weight:600;
+  }
+  .edu-body p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:0.92rem;
+  }
 
-        #contact {
-            text-align: center;
-            background: #e2e8f0;
-        }
+  /* ---------- Contact ---------- */
+  .contact-box{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:14px;
+    padding:44px 36px;
+  }
+  .contact-box h2{color:var(--paper);}
+  .contact-box .index-tag{color:var(--amber-soft);}
+  .contact-box p{
+    color:#C7CBD6;
+    max-width:52ch;
+    margin:0 0 26px;
+  }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .contact-links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    text-decoration:none;
+    color:var(--paper);
+    border:1px solid #454B5C;
+    padding:10px 16px;
+    border-radius:7px;
+    transition:border-color 0.18s ease, background 0.18s ease;
+  }
+  .contact-links a:hover{
+    border-color:var(--amber);
+    background:rgba(201,138,46,0.12);
+  }
 
-        footer {
-            background: #1e293b;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+  footer{
+    padding:28px 0 40px;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
 </head>
-
 <body>
 
-    <header>
-        <h1>My Portfolio</h1>
+<header>
+  <div class="navbar">
+    <a href="#top" class="brand">D. Sri Charan Reddy<span class="mono">.dev</span></a>
+    <ul class="arr-nav">
+      <li><a href="#about">arr[0] about</a></li>
+      <li><a href="#skills">arr[1] skills</a></li>
+      <li><a href="#projects">arr[2] projects</a></li>
+      <li><a href="#education">arr[3] education</a></li>
+      <li><a href="#contact">arr[4] contact</a></li>
+    </ul>
+  </div>
+</header>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+<main class="wrap" id="top">
 
-    <section class="hero" id="home">
-        <h2>Hello, I'm <span>Your Name</span></h2>
-        <p>
-            A student passionate about programming, problem-solving,
-            and improving my skills in Python, Java, C, and DSA.
-        </p>
+  <section class="hero" style="border-top:none; padding-top:60px;">
+    <div class="eyebrow"><span class="bracket">&lt;</span>portfolio<span class="bracket">&gt;</span> — built line by line, like everything else I'm learning</div>
+    <h1>Hi, I am D. Sri Charan Reddy<br><span class="accent">learning to build things that work.</span></h1>
+    <p class="role">Student at Sai University. Currently deep in C, Data Structures &amp; Algorithms, Python and Java.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+      <a class="btn btn-ghost" href="https://github.com/sricharandandela-design" target="_blank" rel="noopener">View GitHub</a>
+    </div>
 
-        <a href="#about" class="btn">Explore My Portfolio</a>
-    </section>
+    <nav class="array-strip" aria-label="Page sections">
+      <a class="array-cell" href="#about" style="text-decoration:none; color:inherit;">
+        <span class="array-idx">arr[0]</span>
+        <span class="array-val">"about"</span>
+      </a>
+      <a class="array-cell" href="#skills" style="text-decoration:none; color:inherit;">
+        <span class="array-idx">arr[1]</span>
+        <span class="array-val">"skills"</span>
+      </a>
+      <a class="array-cell" href="#projects" style="text-decoration:none; color:inherit;">
+        <span class="array-idx">arr[2]</span>
+        <span class="array-val">"projects"</span>
+      </a>
+      <a class="array-cell" href="#education" style="text-decoration:none; color:inherit;">
+        <span class="array-idx">arr[3]</span>
+        <span class="array-val">"education"</span>
+      </a>
+    </nav>
+  </section>
 
-    <section id="about">
-        <h2>About Me</h2>
+  <section id="about" class="reveal">
+    <div class="section-head">
+      <span class="index-tag">arr[0]</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-text">
+      <p>I'm Sri Charan Reddy — a student at Sai University, currently building my foundations in computer science one concept at a time. Right now that means getting comfortable with C, working through Data Structures &amp; Algorithms properly, and picking up Python and Java along the way.</p>
+      <p>I’ve built my first website, Wander Luxe, using HTML, and this portfolio is my next project as I continue developing my web development skills.</p>
+    </div>
+    <div class="about-meta">
+      <div class="meta-item">
+        <span class="meta-label">University</span>
+        <span class="meta-value">Sai University</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Program</span>
+        <span class="meta-value">School of Computing and Data Science (SCDS)</span>
+      </div>
+    </div>
+  </section>
 
-        <div class="about">
-            <p>
-                I am a student interested in software development and
-                programming. I am currently learning Python, Java, C,
-                and Data Structures & Algorithms. My goal is to improve
-                my coding and problem-solving skills by practicing
-                regularly and building useful projects.
-            </p>
-        </div>
-    </section>
+  <section id="skills" class="reveal">
+    <div class="section-head">
+      <span class="index-tag">arr[1]</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-idx">skill[0]</span>
+        <div class="skill-name">C Programming</div>
+        <div class="skill-note">Core syntax, memory basics, problem solving</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-idx">skill[1]</span>
+        <div class="skill-name">Data Structures &amp; Algorithms</div>
+        <div class="skill-note">Arrays, linked lists, sorting, problem sets</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-idx">skill[2]</span>
+        <div class="skill-name">Python</div>
+        <div class="skill-note">Scripting and working through DSA problems</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-idx">skill[3]</span>
+        <div class="skill-name">Java</div>
+        <div class="skill-note">Fundamentals — currently learning</div>
+      </div>
+    </div>
+  </section>
 
-    <section id="skills">
-        <h2>My Skills</h2>
+  <section id="projects" class="reveal">
+    <div class="section-head">
+      <span class="index-tag">arr[2]</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="projects-placeholder">
+      <span class="index-tag mono">arr[2].length === 0</span>
+      <p>I’ve completed two projects so far — one in C Programming and another using Data Structures & Algorithms. More projects will be added here as I continue learning and building.</p>
+      <a class="btn btn-primary" href="https://github.com/sricharandandela-design" target="_blank" rel="noopener">Follow along on GitHub</a>
+    </div>
+  </section>
 
-        <div class="skills">
-            <div class="skill">
-                <h3>Python</h3>
-                <p>Basics & Programming</p>
-            </div>
+  <section id="education" class="reveal">
+    <div class="section-head">
+      <span class="index-tag">arr[3]</span>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-card">
+      <span class="edu-marker">now</span>
+      <div class="edu-body">
+        <h3>Sai University</h3>
+        <p>School of Computing and Data Science (SCDS)</p>
+      </div>
+    </div>
+  </section>
 
-            <div class="skill">
-                <h3>Java</h3>
-                <p>Java Fundamentals</p>
-            </div>
+  <section id="contact" class="reveal" style="border-top:none;">
+    <div class="section-head">
+      <span class="index-tag">arr[4]</span>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-box">
+      <div class="index-tag mono" style="margin-bottom:14px; display:block;">arr[4] — "contact"</div>
+      <h2 style="margin-bottom:10px;">Let's connect</h2>
+      <p>Whether it's about a project, a question, or just to say hi — my inbox is open.</p>
+      <div class="contact-links">
+        <a href="mailto:charankumar.d-29@scds.saiuniversity.edu.in">✉ charankumar.d-29@scds.saiuniversity.edu.in</a>
+        <a href="https://www.linkedin.com/in/sri-charan-kumar-reddy-dandela-584ba53a8/" target="_blank" rel="noopener">in/ LinkedIn</a>
+        <a href="https://github.com/sricharandandela-design" target="_blank" rel="noopener">⌥ GitHub</a>
+      </div>
+    </div>
+  </section>
 
-            <div class="skill">
-                <h3>C</h3>
-                <p>Programming Basics</p>
-            </div>
+</main>
 
-            <div class="skill">
-                <h3>DSA</h3>
-                <p>Problem Solving</p>
-            </div>
-        </div>
-    </section>
+<footer>
+  built by D. Sri Charan Reddy · index.html · last updated <span id="year"></span>
+</footer>
 
-    <section id="projects">
-        <h2>My Projects</h2>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-        <div class="projects">
-
-            <div class="project">
-                <h3>Student Management System</h3>
-                <p>
-                    A basic project for storing and managing
-                    student information.
-                </p>
-            </div>
-
-            <div class="project">
-                <h3>Number Guessing Game</h3>
-                <p>
-                    A Python game where the user tries to
-                    guess a randomly generated number.
-                </p>
-            </div>
-
-            <div class="project">
-                <h3>DSA Practice</h3>
-                <p>
-                    Collection of programs for practicing
-                    arrays, searching, sorting, stacks and queues.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="contact">
-        <h2>Contact Me</h2>
-
-        <p>Email: yourmail@example.com</p>
-        <p>GitHub: github.com/yourusername</p>
-        <p>LinkedIn: linkedin.com/in/yourusername</p>
-    </section>
-
-    <footer>
-        <p>© 2026 Your Name | Student Portfolio</p>
-    </footer>
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
 
 </body>
 </html>
